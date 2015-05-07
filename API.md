@@ -1,0 +1,76 @@
+サーバ側が用意しているAPI群
+
+イベント
+-------
+- GET `/api/event/page/:pageNo` - 一覧画面用の情報を10件取得
+    - パラメータ
+        - `pageNo` - ページ番号(1始まり)
+    - レスポンス(JSON)
+        - `prev`: boolean - 前のページがある場合true
+        - `next`: boolean - 次のページがある場合true
+        - `total`: number - 全ページ数
+        - `result`: Eventモデルオブジェクト
+            - `_id` - イベントID
+            - `eventName` - イベント名
+            - `startDate` - イベント開始日時
+            - `endDate` - イベント終了日時
+            - `mgrName` - イベント管理者
+            - `venue` - 開催場所
+            - `attendees` - イベント参加者情報の配列
+                - `id` - id
+                - `userName` - ユーザ名
+                - `comment` - コメント
+                - `attendeeDate` - 登録日時
+            - `cancels` - イベント参加者キャンセル情報の配列
+                - `id` - id
+                - `userName` - ユーザ名
+                - `comment` - コメント
+                - `cancelDate` - キャンセル日時
+            - `abstraction` - イベント概要
+            - `comment` - イベント詳細
+            - `createdBy` - イベント作成者情報
+                - `id` - id
+                - `userName` - ユーザ名
+            - `createDate` - イベント情報作成日時
+            - `updateDate` - イベント情報更新日時
+- GET `/api/event/desc/:id` - 詳細画面用の情報を1件取得
+    - パラメータ
+        - `id` - イベントID
+    - レスポンス(JSON)
+        - `_id` - イベントID
+        - `eventName` - イベント名
+        - `startDate` - イベント開始日時
+        - `endDate` - イベント終了日時
+        - `mgrName` - イベント管理者
+        - `venue` - 開催場所
+        - `attendees` - イベント参加者情報の配列
+            - `id` - id
+            - `userName` - ユーザ名
+            - `comment` - コメント
+            - `attendeeDate` - 登録日時
+        - `cancels` - イベント参加者キャンセル情報の配列
+            - `id` - id
+            - `userName` - ユーザ名
+            - `comment` - コメント
+            - `cancelDate` - キャンセル日時
+        - `abstraction` - イベント概要
+        - `comment` - イベント詳細
+        - `createdBy` - イベント作成者情報
+            - `id` - id
+            - `userName` - ユーザ名
+        - `createDate` - イベント情報作成日時
+        - `updateDate` - イベント情報更新日時
+- POST `/api/event` - イベントを1件登録する
+    - パラメータ
+        - `eventName` - イベント名
+        - `startDate` - イベント開始日時
+        - `endDate` - イベント終了日時
+        - `mgrName` - イベント管理者
+        - `venue` - 開催場所
+        - `abstraction` - イベント概要
+        - `desc` - イベント詳細
+        - `createdBy` - イベント作成者情報
+            - `id` - id
+            - `userName` - ユーザ名
+
+
